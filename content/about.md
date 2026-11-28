@@ -11,9 +11,8 @@ ShowToc: false
 
 ### 个人简介
 
-Mingyue Hu
+Mingy
 
-- 技能：Vibe Coding 
 - 职业：算法应用工程师、Agent应用工程师
 
 

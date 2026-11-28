@@ -53,7 +53,7 @@ summaryLength = 120
   comments = false
   
   [params.homeInfoParams]
-    Title = '你好，我是 Mingy'
+    Title = "Welcome to Mingy'Log ☕️"
     Content = '这里记录深度学习、大模型Agent的学习笔记。偶尔也写点乱七八糟的东西。'
 
   [params.assets]
@@ -71,6 +71,11 @@ summaryLength = 120
    [[params.socialIcons]]
     name = 'email'
     url = 'mailto:huming.yue@foxmail.com'
+
+  [[params.socialIcons]]
+    name = 'rss'
+    url = 'posts/index.xml'
+
 
 [[menu.main]]
   identifier = 'search'

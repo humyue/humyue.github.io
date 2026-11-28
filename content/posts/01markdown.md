@@ -1,5 +1,5 @@
 ---
-title: "Md快速入门"
+title: "Markdown语法快速入门"
 date: 2017-05-20T12:14:54+08:00
 draft: false
 categories: ["Markdown"]
@@ -148,25 +148,25 @@ public class HelloWorld{
 #### 七、图片链接写法
 
 ```
-![阿信](http://upload-images.jianshu.io/upload_images/2896168-e97a472df605788b.jpg?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![图片标题](图片链接)
 ```
 
 `效果如下:`
 
-![阿信](/img/post/2017-5-20/head.jpg)
+![](/img/head1.png)
 
 `也可以这样写:`
 
 ```
-![阿信][1]
-[1]:http://upload-images.jianshu.io/upload_images/2896168-e97a472df605788b.jpg?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240
+![图片标题][1]
+[1]:图片链接
 ```
 
 `同样的效果:`
 
-![阿信][1]
+![][1]
 
-[1]:/img/post/2017-5-20/head.jpg
+[1]:/img/head1.png
 
 #### 八、表格写法
 
