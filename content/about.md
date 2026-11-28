@@ -5,7 +5,7 @@ hidemeta: true
 ShowToc: false
 ---
 
-<img src="/img/head1.png" width="100" alt="阿信" style="border-radius:50%;">
+<img src="/img/avatar_e4_aloof.png" width="220" alt="阿信" style="border-radius:50%;">
 
 
 
