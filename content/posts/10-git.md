@@ -371,3 +371,73 @@ git branch -d feature/login
     - 不要直接手动 `rm -rf` 删目录而不清理：如果手动删了文件夹，建议再运行一次 `git worktree prune` 清理残留的 `worktree` 管理信息；更推荐直接用 `git worktree remove` <路径>。
     - 若分支尚未合并却想强删：`git branch -d` 会保护未合并的改动；只有确认不再需要该分支的独立提交时，才用 `git branch -D feature/login。`
 
+## 7. 本地代码提交到远程Github仓库
+
+### 7.1 配置 SSH 密钥：打通本地与 GitHub 的通道
+每次往 GitHub 推代码时，如果不想反复输账号密码，最省心的方式就是配好 SSH 密钥。你可以把它理解成给这台电脑办一张“数字门禁卡”——私钥留在自己电脑里，公钥贴在 GitHub 门禁系统上。
+
+1. 生成 ed25519 密钥对
+
+```bash
+ssh-keygen -t ed25519 -C "your_email@example.com"  
+```
+
+2. 查看并复制公钥内容，生成完成后，默认会在 ~/.ssh/ 目录下得到两个文件：
+    - `id_ed25519`：私钥，千万别发给别人，也别上传到任何代码仓库。
+    - `id_ed25519.pub`：公钥，需要把里面的内容复制出来。
+你可以直接打印公钥并复制：
+
+```Bash
+cat ~/.ssh/id_ed25519.pub
+```
+输出通常以 ssh-ed25519 AAAA... 开头，把整行完整复制下来。
+
+3. 把公钥添加到 GitHub
+
+登录 GitHub，依次点击右上角头像 → `Settings` → 左侧菜单 `SSH and GPG keys` → `New SSH key`。随便填一个 `Title（比如 MacBook-Pro 或 Work-PC）`，把刚才复制的公钥粘贴到 Key 输入框中，点击保存。
+
+
+4. 测试 SSH 密钥是否生效
+
+```bash
+ssh -T git@github.com
+```
+如果是第一次连接，终端可能会询问是否信任主机指纹，输入 `yes` 回车即可。看到类似 `Hi <你的用户名>! You've successfully authenticated...` 的提示，就说明通道已经打通了。
+
+### 7.2 创建远程仓库并推送代码
+
+1. 在 GitHub 上新建"空仓库"
+
+去 GitHub 点击新建仓库，填好仓库名后，先不要勾选自动生成 `README`、`.gitignore`或 `LICENSE`。保持仓库干净为空，能省去很多初次推送时本地和远程历史不一致的麻烦。建好后，复制仓库的 SSH 地址（形如 git@github.com:用户名/仓库名.git）。   
+
+
+2. 关联本地仓库并首次推送
+
+进入你的本地项目目录，把 `GitHub` 仓库地址绑定为 `origin`，然后把本地分支推上去（-u 参数只需第一次加上，用来建立本地分支与远程分支的追踪关系）：
+```bash
+git remote add origin git@github.com:用户名/仓库名.git
+
+# 如果当前本地主分支是 main：
+git push -u origin main
+
+# 如果你的老项目本地主分支叫 master：
+git push -u origin master
+```
+
+3. 日常开发的固定节奏
+后面每次写完一段功能或改完 Bug，照着下面这套循环走就行：
+```bash
+git add .
+git commit -m "feat: 完成某项功能"
+git push
+```
+
+### 7.3克隆仓库：换电脑或误删本地代码怎么恢复？
+
+`GitHub` 最大的价值之一，就是哪怕本地硬盘炸了、文件夹被误删，或者你换了一台新电脑，只要仓库已经推上去，就能随时把项目完整找回来。
+
+```bash
+git clone git@github.com:用户名/仓库名.git
+```
+
+`git clone` 不仅会把当前的代码文件下载到本地，还会把完整的提交历史（`commit` 记录）一并拉下来，恢复出来的状态和原来的本地仓库基本一致。
