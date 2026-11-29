@@ -16,9 +16,4 @@ Mingy
 - 职业：算法应用工程师、Agent应用工程师
 
 
-### 联系我
-
-扫描下方二维码，关注我的微信公众号
-
-<img src="/img/gongzhonghao.jpg"  alt="微信公众号">
 
