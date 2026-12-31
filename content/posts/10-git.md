@@ -5,6 +5,14 @@ draft: false
 categories: []
 tags: ["Git"]
 author: "Mingy"
+cover:
+  image: "/img/post/git/cover-final.jpg"  # 封面图路径（必填）
+  alt: "Git 教程封面"                 # 图片说明文字（可选）
+  caption: "图注说明"                 # 仅在文章详情页底部显示（可选）
+  hidden: false                      # true 则全站隐藏封面
+  hiddenInList: false                # true 则在首页/标签列表隐藏
+  hiddenInSingle: false              # true 则仅首页显示、文章详情页不显示
+
 ---
 
 
